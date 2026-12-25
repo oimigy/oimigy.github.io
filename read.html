@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Love Is Born · الحب إتولد</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Love Is Born · الحب إتولد">
+<meta property="og:title" content="دعوة نقرا الإنجيل سوا">
+<meta property="og:description" content="An invitation to read the Bible together">
+<meta property="og:image" content="https://oimigy.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+:root{--bg:#F3F1FF;--card:#fff;--ink:#1E1B4B;--mut:#5F5C8A;--pri:#5B3DF5;--line:#E3DEFF;--store:#15122e}
+@media (prefers-color-scheme:dark){:root{--bg:#12102B;--card:#1D1A42;--ink:#F1EEFF;--mut:#B3AFE3;--pri:#6F54F7;--line:#2E2A62;--store:#0A081C}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Roboto,Arial,sans-serif;line-height:1.6;text-align:center}
+main{max-width:460px;margin:0 auto;padding:28px 18px 48px}
+.big{font-size:56px;line-height:1.2}
+h1{font-size:24px;line-height:1.35;margin:8px 0 6px;overflow-wrap:anywhere}
+p{margin:0;font-size:16px;color:var(--mut);overflow-wrap:anywhere}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:18px;text-align:start}
+h2{font-size:16px;margin:0}
+a{display:block;border-radius:14px;padding:13px;margin-top:10px;font-weight:700;font-size:16px;text-align:center;text-decoration:none;color:#fff;background:var(--store)}
+a.open{background:var(--pri)}
+a:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="big" aria-hidden="true">📖</div>
+  <h1 id="title">Love Is Born · الحب إتولد</h1>
+  <p id="plan"></p>
+  <p id="size"></p>
+  <section>
+    <h2 id="get">1. Get the app</h2>
+    <a href="https://apps.apple.com/app/id6840554989">App Store</a>
+    <a href="https://play.google.com/store/apps/details?id=com.oimigy.loveisborn">Google Play</a>
+  </section>
+  <section id="step2" hidden>
+    <h2 id="back"></h2>
+    <a class="open" id="open"></a>
+  </section>
+</main>
+<script>
+// From the app's own texts; see README.md.
+const DATA = {"chapters":[28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22,50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4],"ar":{"from":"دعوة من {name}","friend":"دعوة من صديق","size":"{chapters} في {days}","chapters":{"one":"أصحاح واحد","two":"أصحاحين","few":"{n} أصحاحات","many":"{n} أصحاح"},"days":{"one":"يوم واحد","two":"يومين","few":"{n} أيام","many":"{n} يوم"},"plans":{"nativity":["العهد الجديد كله","٢٦٠ أصحاح في ٤٣ يوم"],"gospels":["الأناجيل الأربعة","٨٩ أصحاح في ٦٠ يوم"]}},"en":{"from":"An invitation from {name}","friend":"An invitation from a friend","size":"{chapters} in {days}","chapters":{"one":"{n} chapter","many":"{n} chapters"},"days":{"one":"{n} day","many":"{n} days"},"plans":{"nativity":["The whole New Testament","260 chapters in 43 days"],"gospels":["The four Gospels","89 chapters in 60 days"]}},"fr":{"from":"Une invitation de {name}","friend":"Une invitation à lire à deux","size":"{chapters} en {days}","chapters":{"one":"{n} chapitre","many":"{n} chapitres"},"days":{"one":"{n} jour","many":"{n} jours"},"plans":{"nativity":["Tout le Nouveau Testament","260 chapitres en 43 jours"],"gospels":["Les quatre Évangiles","89 chapitres en 60 jours"]}},"de":{"from":"Eine Einladung von {name}","friend":"Eine Einladung zum Mitlesen","size":"{chapters} in {days}","chapters":{"one":"{n} Kapitel","many":"{n} Kapitel"},"days":{"one":"{n} Tag","many":"{n} Tagen"},"plans":{"nativity":["Das ganze Neue Testament","260 Kapitel in 43 Tagen"],"gospels":["Die vier Evangelien","89 Kapitel in 60 Tagen"]}},"it":{"from":"Un invito da {name}","friend":"Un invito a leggere insieme","size":"{chapters} in {days}","chapters":{"one":"{n} capitolo","many":"{n} capitoli"},"days":{"one":"{n} giorno","many":"{n} giorni"},"plans":{"nativity":["Tutto il Nuovo Testamento","260 capitoli in 43 giorni"],"gospels":["I quattro Vangeli","89 capitoli in 60 giorni"]}},"es":{"from":"Una invitación de {name}","friend":"Una invitación para leer juntos","size":"{chapters} en {days}","chapters":{"one":"{n} capítulo","many":"{n} capítulos"},"days":{"one":"{n} día","many":"{n} días"},"plans":{"nativity":["Todo el Nuevo Testamento","260 capítulos en 43 días"],"gospels":["Los cuatro Evangelios","89 capítulos en 60 días"]}},"nl":{"from":"Een uitnodiging van {name}","friend":"Een uitnodiging om samen te lezen","size":"{chapters} in {days}","chapters":{"one":"{n} hoofdstuk","many":"{n} hoofdstukken"},"days":{"one":"{n} dag","many":"{n} dagen"},"plans":{"nativity":["Het hele Nieuwe Testament","260 hoofdstukken in 43 dagen"],"gospels":["De vier Evangeliën","89 hoofdstukken in 60 dagen"]}},"ru":{"from":"Вас приглашает {name}","friend":"Приглашение читать вместе","size":"{chapters} за {days}","chapters":{"one":"{n} глава","few":"{n} главы","many":"{n} глав"},"days":{"one":"{n} день","few":"{n} дня","many":"{n} дней"},"plans":{"nativity":["Весь Новый Завет","260 глав за 43 дня"],"gospels":["Четыре Евангелия","89 глав за 60 дней"]}},"pt":{"from":"Um convite de {name}","friend":"Um convite para ler juntos","size":"{chapters} em {days}","chapters":{"one":"{n} capítulo","many":"{n} capítulos"},"days":{"one":"{n} dia","many":"{n} dias"},"plans":{"nativity":["Todo o Novo Testamento","260 capítulos em 43 dias"],"gospels":["Os quatro Evangelhos","89 capítulos em 60 dias"]}}};
+// Only on this page.
+const PAGE = {
+  ar: ['١. نزّل التطبيق', '٢. ارجع هنا وافتح الخطة', 'افتح في التطبيق', 'اللينك ده مش كامل. اطلب من صديقك يبعته تاني.'],
+  en: ['1. Get the app', '2. Come back and open the plan', 'Open in the app', "This link isn't complete. Ask your friend to send it again."],
+  de: ['1. Hol dir die App', '2. Komm hierher zurück und öffne den Plan', 'In der App öffnen', 'Dieser Link ist unvollständig. Bitte darum, ihn noch einmal zu schicken.'],
+  es: ['1. Descarga la app', '2. Vuelve aquí y abre el plan', 'Abrir en la app', 'Este enlace está incompleto. Pide que te lo envíen de nuevo.'],
+  fr: ['1. Téléchargez l’application', '2. Revenez ici et ouvrez le plan', 'Ouvrir dans l’application', 'Ce lien est incomplet. Demandez qu’on vous le renvoie.'],
+  it: ['1. Scarica l’app', '2. Torna qui e apri il piano', 'Apri nell’app', 'Questo link è incompleto. Chiedi di inviartelo di nuovo.'],
+  nl: ['1. Download de app', '2. Kom hier terug en open het plan', 'Openen in de app', 'Deze link is niet volledig. Vraag of je hem opnieuw kunt krijgen.'],
+  pt: ['1. Baixe o app', '2. Volte aqui e abra o plano', 'Abrir no app', 'Este link está incompleto. Peça que o enviem de novo.'],
+  ru: ['1. Скачайте приложение', '2. Вернитесь сюда и откройте план', 'Открыть в приложении', 'Ссылка неполная. Попросите отправить её ещё раз.'],
+};
+
+function unpack(text) {
+  if (text === '0') return '';
+  const bytes = Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+  return new TextDecoder('utf-8', {fatal: true}).decode(bytes);
+}
+// One line of plain text, no longer than the app allows.
+function tidy(text, max) {
+  const clean = text.replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u2028-\u202e\u2066-\u2069]/g, ' ').replace(/ +/g, ' ').trim();
+  return [...clean].slice(0, max).join('').trim();
+}
+// The same rules as lib/data/invitation.dart; null when the link is broken.
+function read(payload) {
+  try {
+    const parts = payload.split('.');
+    if (payload.length > 600 || parts[0] !== '1' || !/^\d{5}$/.test(parts[parts.length - 1])) return null;
+    const from = tidy(unpack(parts[parts.length - 2]), 30);
+    const plan = parts.slice(1, -2);
+    if (plan.length === 1) return Object.hasOwn(DATA.en.plans, plan[0]) ? {from, id: plan[0]} : null;
+    if (plan.length !== 3 || !/^c\d{1,4}$/.test(plan[0]) || !/^[0-9a-f]{1,40}$/.test(plan[1])) return null;
+    const bits = BigInt('0x' + plan[1]);
+    if (bits >> BigInt(DATA.chapters.length)) return null;
+    const chapters = DATA.chapters.reduce((sum, n, i) => sum + ((bits >> BigInt(i)) & 1n ? n : 0), 0);
+    const days = Number(plan[0].slice(1)), name = tidy(unpack(plan[2]), 60);
+    return name && days > 0 && days <= chapters ? {from, name, chapters, days} : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+const lang = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => PAGE[l]) || 'en';
+const T = DATA[lang], P = PAGE[lang];
+const count = (n, forms) => (forms[new Intl.PluralRules(lang).select(n)] || forms.many)
+  .replace('{n}', lang === 'ar' ? String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : n);
+const show = (id, text) => { document.getElementById(id).textContent = text; };
+
+function draw() {
+  const payload = location.hash.slice(1), it = read(payload);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  show('get', P[0]);
+  show('back', P[1]);
+  show('open', P[2]);
+  document.getElementById('step2').hidden = !it;
+  if (!it) {
+    show('title', 'Love Is Born · الحب إتولد');
+    show('plan', payload ? P[3] : '');
+    show('size', '');
+    return;
+  }
+  // The marks keep an English name in place in Arabic text, and the reverse.
+  show('title', it.from ? T.from.replace('{name}', () => `\u2068${it.from}\u2069`) : T.friend);
+  show('plan', it.id ? T.plans[it.id][0] : it.name);
+  show('size', it.id ? T.plans[it.id][1]
+    : T.size.replace('{chapters}', count(it.chapters, T.chapters)).replace('{days}', count(it.days, T.days)));
+  document.getElementById('open').href = 'loveisborn://read/' + payload;
+}
+addEventListener('hashchange', draw);
+draw();
+</script>
+</body>
+</html>
