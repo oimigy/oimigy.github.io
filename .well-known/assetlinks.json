@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.oimigy.loveisborn",
+      "sha256_cert_fingerprints": [
+        "5D:B4:3D:6E:48:95:DE:7C:DB:22:59:CF:47:C1:15:9A:DE:6B:B6:25:BF:73:6A:9F:29:A0:83:84:4D:81:79:41",
+        "16:C3:E6:40:74:2F:24:7E:45:D4:8F:25:D6:7A:FC:BC:A2:63:D8:E8:1B:4E:0B:63:C9:FE:A6:59:5D:E9:8B:B2",
+        "C3:D1:2D:04:5E:19:D2:42:2D:6A:4E:2A:9A:67:E3:3D:1C:8F:72:07:23:E9:9B:D8:C8:B4:EB:93:A7:F7:2C:B9"
+      ]
+    }
+  }
+]
