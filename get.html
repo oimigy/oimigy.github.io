@@ -140,6 +140,19 @@ var store = apple ? 'https://apps.apple.com/app/id6840554989'
 if (store) requestAnimationFrame(function () {
   setTimeout(function () { location.replace(store); }, 0);
 });
+// Leaving for the store can stop the picture from loading, which would leave
+// an empty phone for someone who comes back: load it again if it's missing.
+function picture() {
+  var shot = document.getElementById('shot');
+  if (!shot.naturalWidth) shot.src = shot.src;
+}
+if (store) {
+  setTimeout(picture, 1500);
+  addEventListener('pageshow', function (e) { if (e.persisted) picture(); });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) picture();
+  });
+}
 </script>
 </body>
 </html>
