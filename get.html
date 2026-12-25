@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Love Is Born · الحب إتولد</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oimigy.github.io/get">
+<meta property="og:site_name" content="Love Is Born · الحب إتولد">
+<meta property="og:title" content="Love Is Born · الحب إتولد">
+<meta property="og:description" content="الكتاب المقدس كل يوم · The Bible, every day">
+<meta property="og:image" content="https://oimigy.github.io/get-preview.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#F3F1FF;--card:#fff;--ink:#1E1B4B;--mut:#5F5C8A;--pri:#5B3DF5;--line:#E3DEFF;--store:#15122e}
+@media (prefers-color-scheme:dark){:root{--bg:#12102B;--card:#1D1A42;--ink:#F1EEFF;--mut:#B3AFE3;--pri:#6F54F7;--line:#2E2A62;--store:#0A081C}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Roboto,Arial,sans-serif;line-height:1.6;text-align:center}
+main{max-width:460px;margin:0 auto;padding:28px 18px 48px}
+.big{font-size:56px;line-height:1.2}
+h1{font-size:24px;line-height:1.35;margin:8px 0 6px}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:18px}
+h2{font-size:16px;margin:0}
+a{display:block;border-radius:14px;padding:13px;margin-top:10px;font-weight:700;font-size:16px;text-decoration:none;color:#fff;background:var(--store)}
+a:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<div class="big" aria-hidden="true">📖</div>
+<h1><bdi lang="en">Love Is Born</bdi> · <bdi lang="ar">الحب إتولد</bdi></h1>
+<section>
+<h2 id="get">Get the app</h2>
+<a href="https://apps.apple.com/app/id6840554989">App Store</a>
+<a href="https://play.google.com/store/apps/details?id=com.oimigy.loveisborn">Google Play</a>
+</section>
+</main>
+<script>
+var GET = {
+  ar: 'نزّل التطبيق', en: 'Get the app', de: 'Hol dir die App',
+  es: 'Descarga la app', fr: 'Téléchargez l’application', it: 'Scarica l’app',
+  nl: 'Download de app', pt: 'Baixe o app', ru: 'Скачайте приложение'
+};
+var lang = (navigator.languages || [navigator.language || 'en'])
+    .map(function (l) { return l.slice(0, 2).toLowerCase(); })
+    .find(function (l) { return GET[l]; }) || 'en';
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+document.getElementById('get').textContent = GET[lang];
+
+// Phones go straight to their own store. Anything else, or a phone that
+// blocks this, gets the two buttons. The page is drawn first, so that it
+// isn't blank for someone who comes back from the store.
+var ua = navigator.userAgent;
+// iPads call themselves Macs, but no Mac has a touch screen.
+var apple = /iPhone|iPad|iPod/.test(ua) ||
+    (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+var store = apple ? 'https://apps.apple.com/app/id6840554989'
+    : /Android/.test(ua) ? 'https://play.google.com/store/apps/details?id=com.oimigy.loveisborn'
+    : null;
+if (store) requestAnimationFrame(function () {
+  setTimeout(function () { location.replace(store); }, 0);
+});
+</script>
+</body>
+</html>
