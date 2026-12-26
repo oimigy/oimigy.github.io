@@ -39,12 +39,19 @@ p:empty{display:none}
 .steps{display:grid;gap:14px;margin-top:26px}
 section{padding:16px;border-radius:26px;background:rgba(18,14,61,.5);border:1px solid rgba(217,210,255,.22);box-shadow:0 14px 40px rgba(11,9,32,.3)}
 h2{margin:0 0 12px;font-size:17px;line-height:1.35;font-weight:700}
-.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-a{display:flex;flex-direction:column;justify-content:center;min-height:66px;padding:9px 12px 10px;border-radius:20px;text-decoration:none;text-align:center;color:#1E1B4B;background:linear-gradient(#FFD55E,#FFB800);box-shadow:0 10px 30px rgba(11,9,32,.35),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s}
-a small{font-size:13px;line-height:1.35;font-weight:600;color:#4A3A5E}
-a strong,.open{font-size:18px;line-height:1.3;font-weight:800}
-.stores a{padding-inline:6px;white-space:nowrap}
-a:hover{transform:translateY(-2px)}
+/* The stores' own badges, never recoloured or moved. Google's picture is
+   646 x 250 with an empty edge: 41 on every side in English and Arabic, 29
+   above and below in the other languages (.wide). The margin takes it back, so
+   that both badges are --h tall. */
+.stores{--h:42px;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--h)*.26)}
+.stores a{display:block;border-radius:8px;color:#fff;font-weight:700}
+.stores img{display:block;width:auto;height:var(--h)}
+#google{height:calc(var(--h)*250/168);margin:calc(var(--h)*-41/168)}
+#google.wide{height:calc(var(--h)*250/192);margin:calc(var(--h)*-29/192) 0}
+footer{padding:10px 20px 12px;background:#2A1F8F;color:#D9D2FF;font:11px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center}
+.open{display:flex;flex-direction:column;justify-content:center;min-height:66px;padding:9px 12px 10px;border-radius:20px;text-decoration:none;text-align:center;color:#1E1B4B;background:linear-gradient(#FFD55E,#FFB800);box-shadow:0 10px 30px rgba(11,9,32,.35),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s}
+.open{font-size:18px;line-height:1.3;font-weight:800}
+.open:hover{transform:translateY(-2px)}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .land{top:auto;height:200px}
 .land>*{bottom:0}
@@ -86,8 +93,8 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <section>
 <h2 id="get">1. Get the app</h2>
 <div class="stores">
-<a href="https://apps.apple.com/app/id6840554989"><small dir="ltr">iPhone · iPad</small><strong>App Store</strong></a>
-<a href="https://play.google.com/store/apps/details?id=com.oimigy.loveisborn"><small>Android</small><strong>Google Play</strong></a>
+<a href="https://apps.apple.com/app/id6840554989"><img id="apple" src="app-store-badge-en.svg" width="120" height="40" alt="App Store"></a>
+<a href="https://play.google.com/store/apps/details?id=com.oimigy.loveisborn"><img id="google" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Google Play"></a>
 </div>
 </section>
 <section id="step2" hidden>
@@ -105,6 +112,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <svg class="manger" viewBox="-60 -72 120 76"><defs><radialGradient id="g"><stop stop-color="#FFD35A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD35A" stop-opacity="0"/></radialGradient></defs><circle cy="-22" r="62" fill="url(#g)"/><path fill="#7A4B2A" d="M-46-30 0-66 46-30Z"/><path fill="#5A3519" d="M-40-30h6V0h-6ZM34-30h6V0h-6Z"/><path fill="#FFB84A" fill-opacity=".55" d="M-34-30H34V0H-34Z"/><path fill="#8A5A2B" d="M-16 0-12-10H12L16 0Z"/><ellipse cy="-12" rx="11" ry="4" fill="#FFF3C2"/><g fill="#E8D8FF"><circle cx="-22" cy="-20" r="5"/><circle cx="24" cy="-20" r="5"/></g><path fill="#5B3DF5" d="M-30 0Q-22-16-14 0Z"/><path fill="#13B98A" d="M16 0Q24-16 32 0Z"/></svg>
 </div>
 </div>
+<footer lang="en" dir="ltr">App Store and the Apple logo are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</footer>
 <script>
 // From the app's own texts; see README.md.
 const DATA = {"chapters":[28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22,50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4],"ar":{"from":"دعوة من {name}","friend":"دعوة من صديق","size":"{chapters} في {days}","chapters":{"one":"أصحاح واحد","two":"أصحاحين","few":"{n} أصحاحات","many":"{n} أصحاح"},"days":{"one":"يوم واحد","two":"يومين","few":"{n} أيام","many":"{n} يوم"},"plans":{"nativity":["العهد الجديد كله","٢٦٠ أصحاح في ٤٣ يوم"],"gospels":["الأناجيل الأربعة","٨٩ أصحاح في ٦٠ يوم"]}},"en":{"from":"An invitation from {name}","friend":"An invitation from a friend","size":"{chapters} in {days}","chapters":{"one":"{n} chapter","many":"{n} chapters"},"days":{"one":"{n} day","many":"{n} days"},"plans":{"nativity":["The whole New Testament","260 chapters in 43 days"],"gospels":["The four Gospels","89 chapters in 60 days"]}},"fr":{"from":"Une invitation de {name}","friend":"Une invitation à lire à deux","size":"{chapters} en {days}","chapters":{"one":"{n} chapitre","many":"{n} chapitres"},"days":{"one":"{n} jour","many":"{n} jours"},"plans":{"nativity":["Tout le Nouveau Testament","260 chapitres en 43 jours"],"gospels":["Les quatre Évangiles","89 chapitres en 60 jours"]}},"de":{"from":"Eine Einladung von {name}","friend":"Eine Einladung zum Mitlesen","size":"{chapters} in {days}","chapters":{"one":"{n} Kapitel","many":"{n} Kapitel"},"days":{"one":"{n} Tag","many":"{n} Tagen"},"plans":{"nativity":["Das ganze Neue Testament","260 Kapitel in 43 Tagen"],"gospels":["Die vier Evangelien","89 Kapitel in 60 Tagen"]}},"it":{"from":"Un invito da {name}","friend":"Un invito a leggere insieme","size":"{chapters} in {days}","chapters":{"one":"{n} capitolo","many":"{n} capitoli"},"days":{"one":"{n} giorno","many":"{n} giorni"},"plans":{"nativity":["Tutto il Nuovo Testamento","260 capitoli in 43 giorni"],"gospels":["I quattro Vangeli","89 capitoli in 60 giorni"]}},"es":{"from":"Una invitación de {name}","friend":"Una invitación para leer juntos","size":"{chapters} en {days}","chapters":{"one":"{n} capítulo","many":"{n} capítulos"},"days":{"one":"{n} día","many":"{n} días"},"plans":{"nativity":["Todo el Nuevo Testamento","260 capítulos en 43 días"],"gospels":["Los cuatro Evangelios","89 capítulos en 60 días"]}},"nl":{"from":"Een uitnodiging van {name}","friend":"Een uitnodiging om samen te lezen","size":"{chapters} in {days}","chapters":{"one":"{n} hoofdstuk","many":"{n} hoofdstukken"},"days":{"one":"{n} dag","many":"{n} dagen"},"plans":{"nativity":["Het hele Nieuwe Testament","260 hoofdstukken in 43 dagen"],"gospels":["De vier Evangeliën","89 hoofdstukken in 60 dagen"]}},"ru":{"from":"Вас приглашает {name}","friend":"Приглашение читать вместе","size":"{chapters} за {days}","chapters":{"one":"{n} глава","few":"{n} главы","many":"{n} глав"},"days":{"one":"{n} день","few":"{n} дня","many":"{n} дней"},"plans":{"nativity":["Весь Новый Завет","260 глав за 43 дня"],"gospels":["Четыре Евангелия","89 глав за 60 дней"]}},"pt":{"from":"Um convite de {name}","friend":"Um convite para ler juntos","size":"{chapters} em {days}","chapters":{"one":"{n} capítulo","many":"{n} capítulos"},"days":{"one":"{n} dia","many":"{n} dias"},"plans":{"nativity":["Todo o Novo Testamento","260 capítulos em 43 dias"],"gospels":["Os quatro Evangelhos","89 capítulos em 60 dias"]}}};
@@ -152,6 +160,15 @@ function read(payload) {
 
 const lang = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => PAGE[l]) || 'en';
 const T = DATA[lang], P = PAGE[lang];
+// The stores' badges in the reader's language. Apple's address has no Arabic
+// one, so that and the English one are kept here.
+const APPLE = {de: 'de-de', es: 'es-es', fr: 'fr-fr', it: 'it-it', nl: 'nl-nl', pt: 'pt-br', ru: 'ru-ru'};
+document.getElementById('apple').src = APPLE[lang]
+    ? 'https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/' + APPLE[lang]
+    : 'app-store-badge-' + lang + '.svg';
+document.getElementById('google').src = 'https://play.google.com/intl/en_us/badges/static/images/badges/'
+    + (lang === 'pt' ? 'pt-br' : lang) + '_badge_web_generic.png';
+document.getElementById('google').className = lang === 'en' || lang === 'ar' ? '' : 'wide';
 const count = (n, forms) => (forms[new Intl.PluralRules(lang).select(n)] || forms.many)
   .replace('{n}', lang === 'ar' ? String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : n);
 const show = (id, text) => { document.getElementById(id).textContent = text; };

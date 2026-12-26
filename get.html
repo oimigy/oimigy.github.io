@@ -36,12 +36,18 @@ h1{margin:0;font-size:clamp(46px,13vw,64px);line-height:1.1;font-weight:800;lett
 h1:lang(ar){letter-spacing:0;line-height:1.3}
 .other{width:fit-content;margin:2px auto 0;font-size:20px;font-weight:600;color:#D9D2FF}
 .tag{margin:14px 0 0;font-size:22px;font-weight:700;color:#FFE27A}
-nav{width:100%;max-width:400px;margin-top:26px;display:grid;gap:12px}
+nav{margin-top:26px}
 nav h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-a{display:block;padding:11px 20px 12px;border-radius:20px;text-decoration:none;text-align:center;color:#1E1B4B;background:linear-gradient(#FFD55E,#FFB800);box-shadow:0 10px 30px rgba(11,9,32,.35),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s}
-a small{display:block;font-size:13px;line-height:1.35;font-weight:600;color:#4A3A5E}
-a strong{display:block;font-size:20px;line-height:1.3;font-weight:800}
-a:hover{transform:translateY(-2px)}
+/* The stores' own badges, never recoloured or moved. Google's picture is
+   646 x 250 with an empty edge: 41 on every side in English and Arabic, 29
+   above and below in the other languages (.wide). The margin takes it back, so
+   that both badges are --h tall. */
+.stores{--h:46px;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--h)*.26)}
+.stores a{display:block;border-radius:8px;color:#fff;font-weight:700}
+.stores img{display:block;width:auto;height:var(--h)}
+#google{height:calc(var(--h)*250/168);margin:calc(var(--h)*-41/168)}
+#google.wide{height:calc(var(--h)*250/192);margin:calc(var(--h)*-29/192) 0}
+footer{padding:10px 20px 12px;background:#2A1F8F;color:#D9D2FF;font:11px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .phone{position:relative;width:min(72vw,290px);height:344px;margin-top:30px;flex:none}
 .phone img{position:absolute;top:0;left:0;display:block;width:100%;height:auto;border:7px solid #0D0A2A;border-radius:44px;background:#D9D2FF;box-shadow:0 0 70px rgba(139,107,255,.75)}
@@ -58,7 +64,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
   h1{font-size:clamp(64px,7vw,92px)}
   .other{font-size:26px;margin-inline:0}
   .tag{font-size:30px}
-  nav{max-width:460px;grid-template-columns:1fr 1fr;gap:14px}
+  .stores{--h:60px;justify-content:start}
   .phone{width:350px;height:100%;margin:0}
   .phone img{top:max(56px,calc(50vh - 350px),calc(100vh - 880px));border-width:9px;border-radius:56px}
   .star{width:460px;height:460px;margin:0;left:auto;inset-inline-end:calc(50% - 290px);top:-90px}
@@ -85,10 +91,10 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <h1 id="name" lang="en">Love Is Born</h1>
 <p class="other" id="other" lang="ar" dir="rtl">الحب إتولد</p>
 <p class="tag" id="tag">The Bible, every day</p>
-<nav aria-labelledby="get">
+<nav class="stores" aria-labelledby="get">
 <h2 id="get">Get the app</h2>
-<a href="https://apps.apple.com/app/id6840554989"><small dir="ltr">iPhone · iPad</small><strong>App Store</strong></a>
-<a href="https://play.google.com/store/apps/details?id=com.oimigy.loveisborn"><small>Android</small><strong>Google Play</strong></a>
+<a href="https://apps.apple.com/app/id6840554989"><img id="apple" src="app-store-badge-en.svg" width="120" height="40" alt="App Store"></a>
+<a href="https://play.google.com/store/apps/details?id=com.oimigy.loveisborn"><img id="google" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Google Play"></a>
 </nav>
 </div>
 <div class="phone"><img id="shot" src="get-app-en.webp" width="680" height="1435" alt=""></div>
@@ -102,6 +108,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <svg class="manger" viewBox="-60 -72 120 76"><defs><radialGradient id="g"><stop stop-color="#FFD35A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD35A" stop-opacity="0"/></radialGradient></defs><circle cy="-22" r="62" fill="url(#g)"/><path fill="#7A4B2A" d="M-46-30 0-66 46-30Z"/><path fill="#5A3519" d="M-40-30h6V0h-6ZM34-30h6V0h-6Z"/><path fill="#FFB84A" fill-opacity=".55" d="M-34-30H34V0H-34Z"/><path fill="#8A5A2B" d="M-16 0-12-10H12L16 0Z"/><ellipse cy="-12" rx="11" ry="4" fill="#FFF3C2"/><g fill="#E8D8FF"><circle cx="-22" cy="-20" r="5"/><circle cx="24" cy="-20" r="5"/></g><path fill="#5B3DF5" d="M-30 0Q-22-16-14 0Z"/><path fill="#13B98A" d="M16 0Q24-16 32 0Z"/></svg>
 </div>
 </div>
+<footer lang="en" dir="ltr">App Store and the Apple logo are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</footer>
 <script>
 var GET = {
   ar: 'نزّل التطبيق', en: 'Get the app', de: 'Hol dir die App',
@@ -118,6 +125,15 @@ var lang = (navigator.languages || [navigator.language || 'en'])
     .find(function (l) { return GET[l]; }) || 'en';
 document.documentElement.lang = lang;
 document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+// The stores' badges in the reader's language. Apple's address has no Arabic
+// one, so that and the English one are kept here.
+var APPLE = {de: 'de-de', es: 'es-es', fr: 'fr-fr', it: 'it-it', nl: 'nl-nl', pt: 'pt-br', ru: 'ru-ru'};
+document.getElementById('apple').src = APPLE[lang]
+    ? 'https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/' + APPLE[lang]
+    : 'app-store-badge-' + lang + '.svg';
+document.getElementById('google').src = 'https://play.google.com/intl/en_us/badges/static/images/badges/'
+    + (lang === 'pt' ? 'pt-br' : lang) + '_badge_web_generic.png';
+document.getElementById('google').className = lang === 'en' || lang === 'ar' ? '' : 'wide';
 document.getElementById('get').textContent = GET[lang];
 document.getElementById('tag').textContent = EVERY_DAY[lang];
 if (lang === 'ar') {
@@ -128,7 +144,7 @@ if (lang === 'ar') {
 }
 
 // Phones go straight to their own store. Anything else, or a phone that
-// blocks this, gets the two buttons. The page is drawn first, so that it
+// blocks this, gets the two badges. The page is drawn first, so that it
 // isn't blank for someone who comes back from the store.
 var ua = navigator.userAgent;
 // iPads call themselves Macs, but no Mac has a touch screen.
