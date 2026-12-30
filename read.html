@@ -37,7 +37,7 @@ if (season !== 'nativity') {
 /* The Nativity look is the same night as get.html, from the app's
    lib/widgets/scene_background.dart. The other seasons are further down. */
 *{box-sizing:border-box}
-html{background:#120E3D}
+html{background:#120E3D;--d:min(52vw,210px)}
 body{margin:0;color:#fff}
 .page{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;
   background:linear-gradient(#120E3D,#2A1F8F 55%,#5B3DF5);
@@ -46,9 +46,21 @@ body{margin:0;color:#fff}
 .sky,.land{inset:0;overflow:hidden}
 .sky i{width:3px;height:3px;border-radius:50%;background:#FFE27A;animation:twinkle 3s infinite}
 .sky b{top:0;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
-.star{width:320px;height:320px;left:50%;margin-left:-160px;top:-94px;background:radial-gradient(closest-side,rgba(255,211,90,.7),rgba(255,211,90,0))}
+.star{width:150px;height:150px;right:-6px;top:-8px;background:radial-gradient(closest-side,rgba(255,211,90,.7),rgba(255,211,90,0))}
 .star svg{position:absolute;inset:36%;overflow:visible;animation:glow 4s ease-in-out infinite}
-main{position:relative;max-width:480px;margin:0 auto;padding:126px 20px 176px;text-align:center}
+main{position:relative;max-width:480px;margin:0 auto;padding:36px 20px 176px;text-align:center}
+/* John's door, from the app's opening: it opens once as the page appears.
+   The night picture and the frames lie over each other, so that a page
+   without motion simply shows it open. */
+.door{position:relative;width:var(--d);aspect-ratio:560/419;margin:0 auto 14px;flex:none}
+.door::before{content:"";position:absolute;inset:-46% -30% -38%;background:radial-gradient(closest-side,rgba(255,226,140,.62),rgba(255,211,90,.22) 52%,rgba(255,211,90,0));animation:light 2.4s .5s ease-out backwards}
+.door img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.door .day{animation:day 1.9s .5s steps(19) backwards}
+.door span{position:absolute;left:34.41%;top:10.1%;width:32.13%;height:55.13%;background:url(door-opening.webp) 100% 0/2000% 100%;visibility:hidden;animation:opening 1.9s .5s steps(19) backwards,there 2.4s}
+@keyframes light{from{opacity:0;transform:scale(.5)}}
+@keyframes day{from{opacity:0}}
+@keyframes opening{from{background-position:0 0}}
+@keyframes there{from,to{visibility:visible}}
 h1{margin:0;font-size:clamp(28px,8.4vw,38px);line-height:1.2;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere;white-space:pre-line;text-wrap:balance;text-shadow:0 0 34px rgba(255,211,90,.45)}
 h1:lang(ar){letter-spacing:0;line-height:1.4}
 p{margin:0;overflow-wrap:anywhere;text-wrap:balance}
@@ -78,23 +90,23 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .t{width:60px;fill:#17124F}
 .manger{width:190px;left:50%;margin-left:-95px;bottom:18px;overflow:visible}
 @media (min-width:800px){
-  main{max-width:900px;padding:172px 24px 220px}
+  main{max-width:900px;padding:52px 24px 220px}
   h1{font-size:clamp(44px,5vw,60px)}
   #plan{font-size:28px}
   #size{font-size:20px}
   .steps{grid-template-columns:repeat(auto-fit,minmax(0,356px));justify-content:center;gap:20px;margin-top:34px}
   section{padding:20px}
-  .star{width:460px;height:460px;margin-left:-230px;top:-136px}
+  html{--d:280px}
+  .star{width:230px;height:230px;right:12%;top:10px}
   .land{height:240px}
   .manger{width:240px;margin-left:-120px;bottom:24px}
 }
 /* Lent, Easter and the rest of the year: the pictures of the app's splash
    screen (lib/widgets/splash_art.dart). --u is one unit of the picture, and
    the sky is measured from the ground up so that its colours meet it. */
-.scene,.mark{display:none}
+.scene{display:none}
 [data-season]{--u:.66px;background:#0D0B33}
 [data-season] :is(.star,.sky b,.sky i:nth-child(6),.sky .hill,.land){display:none}
-[data-season] .mark{display:block;width:132px;margin:0 auto 14px;overflow:visible}
 [data-season] .scene{left:0;bottom:0;width:100%;height:calc(var(--u)*440);overflow:visible}
 [data-season=lent] .lent,[data-season=easter] .easter,[data-season=ordinary] .ordinary{display:block}
 [data-season] main{padding:60px 20px calc(var(--u)*var(--art) + 26px)}
@@ -112,7 +124,6 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (min-width:800px){
   [data-season]{--u:.86px}
   [data-season] main{padding:84px 24px calc(var(--u)*var(--art) + 34px)}
-  [data-season] .mark{width:170px;margin-bottom:18px}
 }
 [hidden]{display:none}
 @keyframes twinkle{50%{opacity:.35}}
@@ -171,7 +182,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </svg>
 </div>
 <main>
-<svg class="mark" viewBox="-66 -9 132 18" aria-hidden="true"><path fill="none" stroke="#FFD35A" stroke-opacity=".7" d="M-62 0H-16M16 0H62"/><path fill="#FFD35A" d="M0-9 2 -2 9 0 2 2 0 9-2 2-9 0-2-2Z"/></svg>
+<div class="door" aria-hidden="true"><img src="door-night.webp" width="560" height="419" alt=""><img class="day" src="door.webp" width="560" height="419" alt=""><span></span></div>
 <h1 id="title">There Is Still Room
 يوجد أيضاً مكان</h1>
 <p id="plan"></p>
